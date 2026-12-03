@@ -340,6 +340,8 @@ function factCardHTML(f, opts = {}) {
   const h = opts.heading ? `<h3>${esc(f.name)}: fact card</h3>` : `<h3>Fact card</h3>`;
   if (f.status === "approved") return `<div class="card fact">${h}<p>${esc(f.text)}</p>
     <p class="hint">Copied word for word from ${esc(f.source)}. Approved by experts on ${fmt(f.approvedDate)}.</p>${citeHTML(f.cite)}</div>`;
+  // Not approved yet: show nothing, so a blank card never appears (owner request, 2026-12-03).
+  if (!opts.showPending) return "";
   return `<div class="card fact">${h}
     <p class="big-result">Awaiting expert-approved ATSDR text.</p>
     <p>Official text will show here once experts approve it${f.source ? `. Source: <strong>${esc(f.source)}</strong>` : ""}.</p>
@@ -387,7 +389,7 @@ function resultHTML(r) {
         <div class="banner stop"><p><strong>A person needs to explain what results mean.</strong></p>
         <p>Print this and show a librarian.</p></div>
         ${recordsBlock(r)}
-        <h2>Fact cards</h2>${(r.factCards || []).map(f => factCardHTML(f, { heading: true })).join("") || "<p>None.</p>"}` + wordsHTML(r);
+        ${(() => { const c = (r.factCards || []).map(f => factCardHTML(f, { heading: true })).join(""); return c ? `<h2>Fact cards</h2>${c}` : ""; })()}` + wordsHTML(r);
       break;
   }
   return asked + body + banner;  // date panel comes after the answer (owner request)

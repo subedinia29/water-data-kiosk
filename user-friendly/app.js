@@ -299,7 +299,6 @@ function recordsBlock(r) {
   h += newConf.map(conflictCard).join("");
   if (oldConf.length) h += `<div class="banner stop" role="note"><p><strong>Note:</strong> Some older results disagree. Tap <strong>Show history</strong>.</p></div>`;
 
-  if (r.waiting && r.waiting.length) h += r.waiting.map(w => `<div class="banner date" role="note"><p><strong>Not added yet:</strong> ${esc(w)}</p></div>`).join("");
   if (r.items && r.items.length) {
     h += `<h2>Newest results</h2>` + (r.items.length > 12 ? summaryBlock(r.items) : byPlace(r.items));
   }
@@ -319,8 +318,9 @@ function recordsBlock(r) {
   }
   if (r.docs && r.docs.length) h += `<h2>Where to read it</h2>` + r.docs.map(c => `<div class="card">${citeHTML(c)}</div>`).join("");
   if (r.otherChemicals) h += `<p class="hint">${r.otherChemicals} other chemicals were tested. Ask by name, like "benzene in the creeks".</p>`;
-  if (r.absence) h += `<div class="card"><h2>${/^We don't have data on that yet\./.test(r.absence) ? "We don't have data on that yet." : "We don't have data on that."}</h2>
-    <p>${esc(r.absence.replace(/^We don't have data on that yet\. /, ""))}</p>
+  // "Not added yet" sources: just say we don't have it (owner request, 2026-12-03).
+  if (r.absence) h += `<div class="card"><h2>We don't have that.</h2>
+    ${/^We don't have data on that yet\./.test(r.absence) ? "" : `<p>${esc(r.absence)}</p>`}
     <p>Try a topic, or ask a librarian.</p></div>`;
   return h;
 }
@@ -340,6 +340,8 @@ function factCardHTML(f, opts = {}) {
   const h = opts.heading ? `<h3>${esc(f.name)}: fact card</h3>` : `<h3>Fact card</h3>`;
   if (f.status === "approved") return `<div class="card fact">${h}<p>${esc(f.text)}</p>
     <p class="hint">Copied word for word from ${esc(f.source)}. Approved by experts on ${fmt(f.approvedDate)}.</p>${citeHTML(f.cite)}</div>`;
+  // Not approved yet: show nothing, so a blank card never appears (owner request, 2026-12-03).
+  if (!opts.showPending) return "";
   return `<div class="card fact">${h}
     <p class="big-result">Awaiting expert-approved ATSDR text.</p>
     <p>Official text will show here once experts approve it${f.source ? `. Source: <strong>${esc(f.source)}</strong>` : ""}.</p>
@@ -372,7 +374,7 @@ function resultHTML(r) {
       const alias = DATA.analytes[r.analyte].aliases[0];
       body = `<h2>${esc(r.name)}</h2>${factCardHTML(r.card)}
         ${r.items.map(l => `<div class="card"><h3>Federal drinking-water limit</h3><p>${esc(l.text)}</p>${citeHTML(l.cite)}</div>`).join("")}
-        ${r.limitPending ? `<div class="banner date"><p><strong>Federal drinking-water limit:</strong> not added yet. Ask a librarian.</p></div>` : ""}
+        ${r.limitPending ? `<div class="banner date"><p><strong>Federal drinking-water limit:</strong> we don't have this. Ask a librarian.</p></div>` : ""}
         <div class="card"><h3>Test results on file</h3>
         ${r.testCount ? `<p>${r.testCount} test result${r.testCount === 1 ? "" : "s"}. Newest test: ${fmt(r.newestTest)}.</p>
           <div class="row no-print"><button type="button" class="btn primary" data-ask="${esc(`What are the latest ${alias} results?`)}">Show the test results</button></div>`
@@ -387,7 +389,7 @@ function resultHTML(r) {
         <div class="banner stop"><p><strong>A person needs to explain what results mean.</strong></p>
         <p>Print this and show a librarian.</p></div>
         ${recordsBlock(r)}
-        <h2>Fact cards</h2>${(r.factCards || []).map(f => factCardHTML(f, { heading: true })).join("") || "<p>None.</p>"}` + wordsHTML(r);
+        ${(() => { const c = (r.factCards || []).map(f => factCardHTML(f, { heading: true })).join(""); return c ? `<h2>Fact cards</h2>${c}` : ""; })()}` + wordsHTML(r);
       break;
   }
   return asked + body + banner;  // date panel comes after the answer (owner request)

@@ -228,3 +228,8 @@ Asking a question (typed, topic, street or "Did you mean?") now opens a separate
 
 ## 2026-12-03: "Tests over time" chart
 - Result screens show a bar chart of how many tests were done each month, split into found and not found. It shows counts only, never amounts against limits, so it makes no safety claim. It uses the same EPA records and shows their source. It appears only when results span 3 or more months.
+
+## 2026-12-03: No buttons for blank answers
+- The "What is <chemical>?" buttons and their ATSDR tab were removed, because the fact cards are still blank placeholders (owner request). "What is ATSDR?" moved back to Words explained. Typed questions still work. Add the buttons back once the expert panel approves fact-card text.
+- Unapproved fact cards are no longer shown anywhere (typed "What is vinyl chloride?" now shows only the federal limit and EPA test results; reference sheets skip the fact-card section).
+- "Not added yet" notes were removed from patron screens (owner request). Asking about tap water, home wells or soil now just says "We don't have that." The staff page still lists the missing sources. Federal limits and Words explained stay.

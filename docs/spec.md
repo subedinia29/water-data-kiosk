@@ -21,7 +21,7 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 ## 3. Screens and flow
 - **R3.1 Opening page:** red and cream page with the cardinal picture, the title "How's My Water?" and a "Let's go" button. It saves and sends nothing.
 - **R3.2 Welcome page:** what the app can and can't answer (short lists), the disclaimer, and "Start". (FR-14)
-- **R3.3 Question page:** topic buttons (Newest results, Creeks, Monitoring wells, Words explained, Find the reports, Help me understand, Health, safety, or legal). Only questions backed by EPA data are offered plus a box to type a question.
+- **R3.3 Main page (tap-only):** "Pick a chemical" with the 4 main derailment chemicals, "More chemicals" (all 183 chemicals in the EPA file), and "Health, safety, or legal". A "More" link holds Newest results, Creeks, Monitoring wells, Words explained, Find the reports and Help me understand. There is no typing box.
 - **R3.4 Answer page** (`#/answer`): results, sources (tap to open), the date line, "What these words mean", Print, Read aloud, Report a problem and Known Limitations. One "Back to questions" button. The phone's back gesture works too.
 - **R3.5 Known Limitations page** (`#/limits`). (FR-15)
 - **R3.6 Staff page** (`#/staff`): kill switch, emergency mode, "desk staffed", release-gate check, audit sample, report queue, disagreement list, help tickets. No password, on purpose. (FR-16, FR-17, FR-22, FR-24)
@@ -37,7 +37,7 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
    - The newest result for each place comes first. Older ones are behind "Show history". "Latest", "right now" and "current" are understood.
    - With no chemical named, the main derailment chemicals come first (vinyl chloride, butyl acrylate, ethylhexyl acrylate, EGBE; dioxins are not in the EPA water file) and the rest are counted.
    - More than 12 results show a one-line summary per chemical.
-   - Results that span 3 or more months show a "Tests over time" bar chart: tests per month, found vs not found, with its source. Counts only, never amounts against limits.
+   - A result about one chemical shows "<chemical> over time": found amounts as dots on a log scale and not-found tests as grey marks, with its source. Results about several chemicals that span 3 or more months show a "Tests over time" bar chart: tests per month, found vs not found, with its source. Counts only, never amounts against limits.
    - Federal limits are listed, but the app never compares a result to a limit.
 5. **No match:** "We couldn't find that."
 

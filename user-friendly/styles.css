@@ -280,3 +280,12 @@ details.tap.words > summary { font-weight: 700; }
 .trend .t-lab { font-size: 11px; fill: var(--muted); }
 .trend .t-key { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .trend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-left: 8px; }
+.trend .g-grid { stroke: #d6d6d6; stroke-width: 1; }
+.trend .g-creek { fill: #1f5fa8; background: #1f5fa8; border-radius: 50%; }
+.trend .g-well { fill: #c25b00; background: #c25b00; }
+.trend .g-not { stroke: #8a8a8a; stroke-width: 2; background: #8a8a8a; }
+.trend .sw.g-not { width: 4px; }
+/* "More" link on the main screen */
+.more-links { margin: 8px 0 12px; }
+.more-links > summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 48px; display: flex; align-items: center; font-size: 1.05rem; }
+.trend .nw { white-space: nowrap; }

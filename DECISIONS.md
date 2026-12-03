@@ -233,3 +233,8 @@ Asking a question (typed, topic, street or "Did you mean?") now opens a separate
 - The "What is <chemical>?" buttons and their ATSDR tab were removed, because the fact cards are still blank placeholders (owner request). "What is ATSDR?" moved back to Words explained. Typed questions still work. Add the buttons back once the expert panel approves fact-card text.
 - Unapproved fact cards are no longer shown anywhere (typed "What is vinyl chloride?" now shows only the federal limit and EPA test results; reference sheets skip the fact-card section).
 - "Not added yet" notes were removed from patron screens (owner request). Asking about tap water, home wells or soil now just says "We don't have that." The staff page still lists the missing sources. Federal limits and Words explained stay.
+
+## 2026-12-03: Tap-only main screen with chemical graphs
+- The typing box and "Speak your question" were removed (owner request). The main screen shows the 4 main derailment chemicals, "More chemicals" (a page listing all 183 chemicals in the EPA file), and "Health, safety, or legal". Other topics sit behind a "More" link. Every tap still goes through the safety gate.
+- A result about one chemical shows "<chemical> over time": each found amount as a dot (creek) or square (monitoring well) on a log scale, and "not found" tests as grey marks. Amounts are never compared to limits. Results about several chemicals keep the "Tests over time" count chart. Free-product samples are left out of the graph.
+- Fixed chemical matching so a name inside a longer name ("pyrene" in "benzo a pyrene") is not counted as a second chemical. A test checks every chemical button.

@@ -76,7 +76,11 @@
 
   function extract(question) {
     const q = norm(question);
-    const analytes = Object.keys(D.analytes).filter(k => D.analytes[k].aliases.some(a => hasWord(q, a)));
+    let analytes = Object.keys(D.analytes).filter(k => D.analytes[k].aliases.some(a => hasWord(q, a)));
+    // A name inside a longer name ("pyrene" in "benzo a pyrene") is not a separate chemical.
+    const hits = k => D.analytes[k].aliases.filter(a => hasWord(q, a));
+    analytes = analytes.filter(k => !analytes.some(j => j !== k &&
+      hits(k).every(a => hits(j).some(b => b.length > a.length && hasWord(" " + b + " ", a)))));
     let sites = Object.keys(D.sites).filter(k => D.sites[k].aliases.some(a => hasWord(q, a)));
     // NEW: everyday group words ("creek", "monitoring well") cover every sampling point in that group.
     const groups = Object.keys(D.siteGroups || {}).filter(g => D.siteGroups[g].aliases.some(a => hasWord(q, a)));

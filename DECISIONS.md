@@ -239,3 +239,6 @@ Asking a question (typed, topic, street or "Did you mean?") now opens a separate
 - A result about one chemical shows "<chemical> over time": each found amount as a dot (creek) or square (monitoring well) on a log scale, and "not found" tests as grey marks. Amounts are never compared to limits. Results about several chemicals keep the "Tests over time" count chart. Free-product samples are left out of the graph.
 - Fixed chemical matching so a name inside a longer name ("pyrene" in "benzo a pyrene") is not counted as a second chemical. A test checks every chemical button.
 - Short one-chemical page (owner pick): heading, graph, a table of when it was found, the federal limit, and "See every test" behind one tap. Source and date line stay. Main heading is now "The main chemicals EPA tested for. Tap one to see results." The footer is one row of buttons plus "Not medical, legal, or engineering advice."; the full disclaimer is on the welcome page, the Known limitations page and printouts.
+
+## 2026-12-03: Modern look in cardinal red
+- New `user-friendly/theme.css` (owner pick): light gray page, white rounded cards with arrows, cardinal red accent, system fonts only. It is off in high-contrast mode and on the red opening page. Delete its `<link>` line in index.html to go back to the old look.

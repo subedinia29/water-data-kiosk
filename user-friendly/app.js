@@ -78,7 +78,7 @@ function renderPatron() {
     app.innerHTML = `<h1>Emergency information</h1>
       <div class="card stop"><p class="big-result">${esc(DATA.emergency.advisory)}</p>
       <ul>${DATA.emergency.numbers.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>
-      <p>Questions are turned off right now. Please ask a librarian.</p>${footer()}`;
+      <p>Questions are off. Ask a librarian.</p>${footer()}`;
     return;
   }
   // Version 2 opening screens (intro/), shown before the first-use screen. They never skip it.
@@ -91,11 +91,11 @@ function renderPatron() {
   // FR-16 kill switch, FR-22 staffing, FR-19 auto-sunset → document browser only.
   const sunset = Core.isSunset(S.lastSignedRefresh);
   if (S.killSwitch || !S.staffed || sunset) {
-    const why = S.killSwitch ? "Library staff have turned questions off for now." :
-      !S.staffed ? "Questions only work while a librarian is at the reference desk." :
-      "The data has not been updated in over 180 days, so questions are turned off.";
-    app.innerHTML = `<h1>Questions are turned off right now</h1>
-      <div class="banner stop"><p>${why}</p><p>You can still look at the list of reports below.</p></div>
+    const why = S.killSwitch ? "Staff turned questions off." :
+      !S.staffed ? "Questions work only when a librarian is at the desk." :
+      "Data is over 180 days old, so questions are off.";
+    app.innerHTML = `<h1>Questions are off</h1>
+      <div class="banner stop"><p>${why}</p><p>You can still read the reports below.</p></div>
       ${dateBannerHTML({ corpusUpdated: DATA.corpusUpdated })}
       <h2>Reports you can read</h2>${docBrowser()}${footer()}`;
     return;
@@ -118,14 +118,14 @@ function renderWelcome() {
   // Same look as the opening page (intro/intro.css), without the picture or red title.
   document.body.dataset.intro = "welcome";
   app.innerHTML = `<section class="intro intro-welcome" aria-labelledby="welcome-h">
-    <p class="intro-credit">Water &amp; Soil Test Results<br>East Palestine Memorial Public Library</p>
-    <h1 id="welcome-h" class="big-result">This web app shows official water and soil test results for the East Palestine area.</h1>
-    <div class="card"><h2>It can show you</h2>
-      <ul><li>What was tested</li><li>Where and when</li><li>The result and the federal limit</li></ul></div>
-    <div class="card stop"><h2>It cannot tell you</h2>
+    <p class="intro-credit">Water Test Results<br>East Palestine Memorial Public Library</p>
+    <h1 id="welcome-h" class="big-result">Official water test results for East Palestine.</h1>
+    <div class="card"><h2>It shows</h2>
+      <ul><li>What was tested</li><li>Where and when</li><li>The result and federal limit</li></ul></div>
+    <div class="card stop"><h2>It can't tell you</h2>
       <ul><li>If it's safe</li><li>Health, legal or money advice</li><li>Why it happened</li></ul>
-      <p>For those questions, it will tell you who can help.</p></div>
-    <div class="intro-actions"><button type="button" class="btn primary" data-action="start">I understand. Start.</button></div>
+      <p>It will tell you who can.</p></div>
+    <div class="intro-actions"><button type="button" class="btn primary" data-action="start">Start</button></div>
     </section>${footer()}`;
 }
 
@@ -137,12 +137,12 @@ function questionsHTML(id) {
   const t = TOPICS.find(x => x.id === id);
   if (!t) return "";
   if (t.street) return `<div class="questions"><h2>Results near my street</h2>
-    <p>Pick your street. We use it once to find your area. Then we forget it.</p>
+    <p>Used once, then forgotten.</p>
     <label for="street">Your street</label>
     <select id="street"><option value="">Choose a street…</option>${DATA.streets.map(s => `<option>${esc(s)}</option>`).join("")}</select>
-    <div class="row"><button type="button" class="btn primary wide" data-action="street">Show results near this street</button></div></div>`;
+    <div class="row"><button type="button" class="btn primary wide" data-action="street">Show results</button></div></div>`;
   return `<div class="questions"><h2>${esc(t.label)}</h2>
-    ${t.intro ? `<p>${esc(t.intro)}</p>` : `<p>Tap a question to ask it.</p>`}
+    ${t.intro ? `<p>${esc(t.intro)}</p>` : `<p>Tap a question.</p>`}
     <ul class="q-list">${t.questions.map(q => `<li><button type="button" class="q-btn" data-ask="${esc(q)}">${esc(q)}</button></li>`).join("")}</ul></div>`;
 }
 
@@ -198,14 +198,14 @@ function dateBannerHTML(d) {
   d = d || {};
   // One short line; tap for the note about live readings. Printing opens it.
   return `<div class="banner date" role="note"><details class="tap"><summary><span><strong>Updated</strong> ${fmt(d.corpusUpdated || DATA.corpusUpdated)}${d.newestSample ? ` · <strong>Newest test</strong> ${fmt(d.newestSample)}` : ""}</span></summary>
-    <p>This web app does not have live readings. It only shows results that agencies have already published.</p></details></div>`;
+    <p>No live readings. Only published results.</p></details></div>`;
 }
 
 function citeHTML(c) {
   if (!c) return "";
   // Agency and date always show; tap for the full title and where to read it. Printing opens it.
   return `<div class="cite">
-    ${c.stale ? `<p class="stale">This report may be out of date. A newer one was expected by now.</p>` : ""}
+    ${c.stale ? `<p class="stale">This report may be out of date.</p>` : ""}
     <details class="tap"><summary><span><strong>Source:</strong> ${esc(c.agency)}, ${fmt(c.published)}</span></summary>
     <p>${esc(c.title)}</p>
     <p>Published ${fmt(c.published)}.${c.sampleDate ? ` Sample taken ${fmt(c.sampleDate)}.` : ""}</p>
@@ -216,7 +216,7 @@ function citeHTML(c) {
 function recordCard(i) {
   return `<div class="card result-card">
     <p class="chem">${esc(i.analyteName)}</p>
-    ${i.conflict ? `<span class="flag-badge">Agencies disagree on this test. See the note about agencies.</span>` : ""}
+    ${i.conflict ? `<span class="flag-badge">Agencies disagree. See note.</span>` : ""}
     <dl class="facts">
       <dt>Result</dt><dd><span class="big-result">${i.detected ? `${esc(i.value)} ${esc(i.unit)}` : "Not found"}</span>
         ${i.estimated ? " (estimated)" : ""}
@@ -241,7 +241,7 @@ function summaryBlock(items) {
   }).join("");
   const found = items.filter(i => i.detected);
   return `<ul class="chem-summary">${rows}</ul>
-    ${found.length ? `<h3>Where it was found (newest test)</h3>${byPlace(found)}` : `<p class="big-result">It was not found in the newest test at any of these places.</p>`}
+    ${found.length ? `<h3>Where it was found (newest test)</h3>${byPlace(found)}` : `<p class="big-result">Not found in the newest test anywhere.</p>`}
     <details class="history"><summary><span><span class="when-closed">Show every place</span><span class="when-open">Hide every place</span> (${items.length} results)</span></summary>${byPlace(items)}</details>`;
 }
 
@@ -252,23 +252,58 @@ function byPlace(items) {
   return groups.map(g => `<h3 class="place-head">${esc(g.place)}</h3>${g.items.map(recordCard).join("")}`).join("");
 }
 
+// Tests over time: one bar per month, split into "found" and "not found". Counts only, so it
+// never compares results to limits or says anything about safety. Built from the same cited records.
+function trendHTML(r) {
+  const all = (r.items || []).concat(r.history || []).filter(i => i.date);
+  const months = {};
+  all.forEach(i => { const m = i.date.slice(0, 7); (months[m] = months[m] || { found: 0, not: 0 })[i.detected ? "found" : "not"]++; });
+  const keys = Object.keys(months).sort();
+  if (keys.length < 3) return "";
+  // Fill empty months so the time gaps show.
+  const list = []; let [y, m] = keys[0].split("-").map(Number); const last = keys[keys.length - 1];
+  while (true) { const k = `${y}-${String(m).padStart(2, "0")}`; list.push(k); if (k === last) break; if (++m > 12) { m = 1; y++; } }
+  const W = 340, H = 150, top = 10, bottom = 26, left = 30, n = list.length, bw = (W - left) / n;
+  const max = Math.max(...list.map(k => months[k] ? months[k].found + months[k].not : 0));
+  const sc = v => (v / max) * (H - top - bottom);
+  let bars = "", ticks = "";
+  list.forEach((k, i) => {
+    const d = months[k] || { found: 0, not: 0 }, x = left + i * bw + 1, w = Math.max(bw - 2, 1);
+    const hn = sc(d.not), hf = sc(d.found), base = H - bottom;
+    if (d.not) bars += `<rect class="t-not" x="${x}" y="${base - hn}" width="${w}" height="${hn}"><title>${k}: ${d.not} not found</title></rect>`;
+    if (d.found) bars += `<rect class="t-found" x="${x}" y="${base - hn - hf}" width="${w}" height="${hf}"><title>${k}: ${d.found} found</title></rect>`;
+    if (i === 0 || k.endsWith("-01")) ticks += `<text x="${x}" y="${H - 8}" class="t-lab">${k.slice(0, 4)}</text>`;
+  });
+  const found = all.filter(i => i.detected).length;
+  const summary = `${all.length} tests from ${fmt(keys[0] + "-01").replace(/ \d+,/, "")} to ${fmt(last + "-01").replace(/ \d+,/, "")}. Found in ${found}.`;
+  return `<div class="card trend"><h2>Tests over time</h2>
+    <p>${esc(summary)}</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc("Tests by month. " + summary)}">
+      <line x1="${left}" y1="${H - bottom}" x2="${W}" y2="${H - bottom}" class="t-axis"/>
+      <text x="0" y="${top + 8}" class="t-lab">${max}</text><text x="0" y="${H - bottom}" class="t-lab">0</text>
+      ${bars}${ticks}</svg>
+    <p class="t-key"><span class="sw t-found"></span> Found <span class="sw t-not"></span> Not found</p>
+    <p class="hint">Number of tests each month.</p>${citeHTML(all[0].cite)}</div>`;
+}
+
 function recordsBlock(r) {
   let h = "";
   // FR-11: show each disagreement next to the results it is about (newest, or inside history).
   const conflictCard = g => `<div class="card flag" role="note">
     <h3>Agencies reported different results</h3>
-    <p>Two agencies tested the same place on the same day. They got different results. We show both. This has been flagged for library staff.</p>
+    <p>Two agencies tested the same place and day and got different results. Both are shown. Staff have been told.</p>
     <ul>${g.map(x => `<li>${esc(x.text)}</li>`).join("")}</ul>
-    <p>A librarian can help you look at both reports.</p></div>`;
+    <p>A librarian can help.</p></div>`;
   const isNewest = g => (r.items || []).some(i => i.conflict && i.date === g[0].date);
   const newConf = (r.conflicts || []).filter(isNewest), oldConf = (r.conflicts || []).filter(g => !isNewest(g));
   h += newConf.map(conflictCard).join("");
-  if (oldConf.length) h += `<div class="banner stop" role="note"><p><strong>Note:</strong> In the older results, agencies reported different results for the same test. Tap <strong>Show history</strong> to see both.</p></div>`;
+  if (oldConf.length) h += `<div class="banner stop" role="note"><p><strong>Note:</strong> Some older results disagree. Tap <strong>Show history</strong>.</p></div>`;
 
   if (r.waiting && r.waiting.length) h += r.waiting.map(w => `<div class="banner date" role="note"><p><strong>Not added yet:</strong> ${esc(w)}</p></div>`).join("");
   if (r.items && r.items.length) {
     h += `<h2>Newest results</h2>` + (r.items.length > 12 ? summaryBlock(r.items) : byPlace(r.items));
   }
+  h += trendHTML(r);
   if (r.history && r.history.length) {
     const n = r.history.length;
     h += `<details class="history"><summary><span><span class="when-closed">Show history</span><span class="when-open">Hide history</span> (${n} older result${n === 1 ? "" : "s"})</span></summary>
@@ -280,13 +315,13 @@ function recordsBlock(r) {
     h += `<h2>Federal drinking-water limits</h2>` +
       has.map(l => `<div class="limit-line"><p><strong>${name(l)}:</strong> ${esc(DATA.mcl[l.analyte].value)} ${esc(DATA.mcl[l.analyte].unit)}</p>${citeHTML(l.cite)}</div>`).join("") +
       (none.length ? `<div class="limit-line"><p><strong>No federal limit:</strong> ${none.map(name).join(", ")}</p>${citeHTML(none[0].cite)}</div>` : "") +
-      `<p class="hint">The web app does not compare results to these limits.</p>`;
+      `<p class="hint">Results are not compared to these limits.</p>`;
   }
   if (r.docs && r.docs.length) h += `<h2>Where to read it</h2>` + r.docs.map(c => `<div class="card">${citeHTML(c)}</div>`).join("");
-  if (r.otherChemicals) h += `<p class="hint">${r.otherChemicals} other chemicals were also tested. Ask about one by name, like "benzene in the creeks".</p>`;
+  if (r.otherChemicals) h += `<p class="hint">${r.otherChemicals} other chemicals were tested. Ask by name, like "benzene in the creeks".</p>`;
   if (r.absence) h += `<div class="card"><h2>${/^We don't have data on that yet\./.test(r.absence) ? "We don't have data on that yet." : "We don't have data on that."}</h2>
     <p>${esc(r.absence.replace(/^We don't have data on that yet\. /, ""))}</p>
-    <p>Try a topic button, or print this page and ask a librarian.</p></div>`;
+    <p>Try a topic, or ask a librarian.</p></div>`;
   return h;
 }
 
@@ -307,8 +342,8 @@ function factCardHTML(f, opts = {}) {
     <p class="hint">Copied word for word from ${esc(f.source)}. Approved by experts on ${fmt(f.approvedDate)}.</p>${citeHTML(f.cite)}</div>`;
   return `<div class="card fact">${h}
     <p class="big-result">Awaiting expert-approved ATSDR text.</p>
-    <p>This web app does not write health information itself. When experts approve it, this card will show official text, word for word${f.source ? `, from: <strong>${esc(f.source)}</strong>` : ""}.</p>
-    <p>A librarian can help you find official fact sheets now.</p></div>`;
+    <p>Official text will show here once experts approve it${f.source ? `. Source: <strong>${esc(f.source)}</strong>` : ""}.</p>
+    <p>A librarian can find fact sheets now.</p></div>`;
 }
 
 function resultHTML(r) {
@@ -318,18 +353,17 @@ function resultHTML(r) {
   switch (r.kind) {
     case "referral":
       body = `<div class="card stop"><h2>A person can help with this</h2>
-        <p>This web app can't answer questions about <strong>${esc(r.referral.label)}</strong>. It only shows published test results.</p>
+        <p>We can't answer questions about <strong>${esc(r.referral.label)}</strong>.</p>
         <dl class="facts"><dt>Who can help</dt><dd>${esc(r.referral.to)}</dd>
         ${r.referral.contact ? `<dt>How to reach them</dt><dd>${esc(r.referral.contact)}</dd>` : ""}</dl>
-        <p>You can also talk to a librarian at the reference desk.</p></div>`;
+        <p>Or ask a librarian.</p></div>`;
       break;
     case "noAnswer":
       body = `<div class="card"><h2>We don't have data on that.</h2>
-        <p>This web app only has published water and soil test results for the East Palestine area.</p>
-        <p>Try a topic button, or print this page and ask a librarian.</p></div>`;
+        <p>Try a topic, or ask a librarian.</p></div>`;
       break;
     case "suspended":
-      body = `<div class="card stop"><h2>This answer is paused</h2><p>Experts are checking this kind of answer. Please ask a librarian.</p></div>`;
+      body = `<div class="card stop"><h2>This answer is paused</h2><p>Experts are checking it. Ask a librarian.</p></div>`;
       break;
     case "glossary":
       body = `<div class="card"><h2>${esc(termLabel(r.term))}</h2><p class="big-result">${esc(r.definition)}</p>${citeHTML(r.cite)}</div>` + wordsHTML(r);
@@ -338,7 +372,7 @@ function resultHTML(r) {
       const alias = DATA.analytes[r.analyte].aliases[0];
       body = `<h2>${esc(r.name)}</h2>${factCardHTML(r.card)}
         ${r.items.map(l => `<div class="card"><h3>Federal drinking-water limit</h3><p>${esc(l.text)}</p>${citeHTML(l.cite)}</div>`).join("")}
-        ${r.limitPending ? `<div class="banner date"><p><strong>Federal drinking-water limit:</strong> not entered in the web app yet. A librarian can look it up.</p></div>` : ""}
+        ${r.limitPending ? `<div class="banner date"><p><strong>Federal drinking-water limit:</strong> not added yet. Ask a librarian.</p></div>` : ""}
         <div class="card"><h3>Test results on file</h3>
         ${r.testCount ? `<p>${r.testCount} test result${r.testCount === 1 ? "" : "s"}. Newest test: ${fmt(r.newestTest)}.</p>
           <div class="row no-print"><button type="button" class="btn primary" data-ask="${esc(`What are the latest ${alias} results?`)}">Show the test results</button></div>`
@@ -350,8 +384,8 @@ function resultHTML(r) {
       break;
     case "referenceSheet":
       body = `<h2>Reference sheet</h2>
-        <div class="banner stop"><p><strong>This question asks what the results mean.</strong> A person needs to explain that.</p>
-        <p>Print this sheet. A librarian will go over it with you.</p></div>
+        <div class="banner stop"><p><strong>A person needs to explain what results mean.</strong></p>
+        <p>Print this and show a librarian.</p></div>
         ${recordsBlock(r)}
         <h2>Fact cards</h2>${(r.factCards || []).map(f => factCardHTML(f, { heading: true })).join("") || "<p>None.</p>"}` + wordsHTML(r);
       break;
@@ -412,7 +446,7 @@ window.addEventListener("beforeprint", () => {
 function reportProblem() {
   const dlg = $("#report-dialog");
   if (!dlg || typeof dlg.showModal !== "function") {
-    const note = prompt("What went wrong? (Please don't include your name or address.)");
+    const note = prompt("What went wrong? (No names or addresses.)");
     if (note !== null) saveReport(note);
     return;
   }
@@ -428,7 +462,7 @@ $("#report-dialog").addEventListener("close", () => {
 });
 function saveReport(note) {
   S.reports.push({ id: S.reports.length + 1, ts: new Date().toISOString(), session: sessionId, question: last ? last.question : "", note, status: "new" });
-  save(); toast("Thank you. Library staff will see your report.");
+  save(); toast("Thanks. Staff will see it.");
 }
 
 let toastTimer;

@@ -271,3 +271,12 @@ details.tap.words > summary { font-weight: 700; }
 .limit-line { border-bottom: 2px solid var(--line); padding: 4px 0; }
 .limit-line p { margin: 0.2em 0; }
 .limit-line .cite { border-top: 0; margin-top: 0; padding-top: 0; }
+
+/* Tests-over-time chart */
+.trend svg { width: 100%; height: auto; display: block; margin: 8px 0; }
+.trend .t-found { fill: #1f3a5f; background: #1f3a5f; }
+.trend .t-not { fill: #b8b8b8; background: #b8b8b8; }
+.trend .t-axis { stroke: var(--line); stroke-width: 1; }
+.trend .t-lab { font-size: 11px; fill: var(--muted); }
+.trend .t-key { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.trend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-left: 8px; }

@@ -79,7 +79,7 @@ if (SAMPLE) console.log("(sample mode: topic questions are written for the real 
 else
 for (const t of DATA.topics) for (const q of (t.questions || [])) {
   const r = Core.answer(q);
-  const want = expect[t.id] || "answer";
+  const want = q === "What is ATSDR?" ? "glossary" : (expect[t.id] || "answer");  // ATSDR tab: chemical fact cards + the word "ATSDR"
   check(`[${t.label}] "${q}" → ${want}`, r.kind === want, `got ${r.kind}`);
 }
 

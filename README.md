@@ -1,4 +1,4 @@
-# Water & Soil Test Results web app
+# How's My Water? (Water Test Results web app)
 
 A web app for the IEEE Tech4Good project (26-T4G-227) with the East Palestine Memorial Public Library. It helps residents find and read official environmental test results.
 
@@ -20,4 +20,7 @@ node user-friendly/features/test-features.js
 Both must say everything passed.
 
 ## Other files
+- `docs/spec.md`: what the app does today.
+- `docs/ARCHITECTURE.md`: diagrams of how the app fits together and how a question is answered.
+- `Doxyfile`: run `doxygen` here to build a code reference in `docs/api/html/index.html`.
 - `DECISIONS.md`: every decision and why, with dates.

@@ -133,50 +133,42 @@ const DATA = {
   // Every question here is checked by test.js. Run it after any change.
   // street: true = the "Near my street" picker. warn: true = red border (questions the web app refers on).
   topics: [
-    { id: "newest", label: "Newest results", sub: "Latest test for each place", questions: [
+    { id: "newest", label: "Newest results", sub: "Latest tests", questions: [
       "What are the latest test results?",
       "What are the latest creek results?",
       "What are the latest monitoring well results?",
-      "Show me all the test results"] },
-    { id: "tap", label: "Tap water", sub: "Village water system", questions: [
-      "What are the latest results for the village tap water?",
+      "Show me all the test results",
       "What is the limit for vinyl chloride?"] },
-    { id: "creeks", label: "Creeks", sub: "EPA stream sampling", questions: [
+    { id: "creeks", label: "Creeks", sub: "EPA stream tests", questions: [
       "What are the latest creek results?",
       "What vinyl chloride results are there for the creeks?",
-      "What were the creek results in February 2023?",
-      "What are the latest results for Sulphur Run?"] },
-    { id: "wells", label: "Wells", sub: "Monitoring and private wells", questions: [
+      "What were the creek results in February 2023?"] },
+    { id: "wells", label: "Monitoring wells", sub: "EPA groundwater tests", questions: [
       "What are the latest monitoring well results?",
-      "What are the latest private well results?",
       "Which report has the monitoring well results?"] },
-    { id: "soil", label: "Soil", sub: "Near the derailment site", questions: [
-      "What are the latest soil results?",
-      "Was dioxin tested in soil?"] },
-    { id: "chems", label: "Chemicals", sub: "What is…?", questions: [
+    { id: "chems", label: "ATSDR fact sheets", sub: "What is…?", questions: [
       "What is vinyl chloride?",
-      "What is dioxin?",
       "What is butyl acrylate?",
       "What is ethylhexyl acrylate?",
-      "What is EGBE?"] },
-    { id: "words", label: "Words explained", sub: "MCL, µg/L, and more", questions: [
+      "What is EGBE?",
+      "What is ATSDR?"] },
+    { id: "words", label: "Words explained", sub: "MCL, µg/L…", questions: [
       "What does MCL mean?",
       "What does not detected mean?",
       "What does estimated mean?",
       "What does monitoring well mean?",
       "What does µg/L mean?",
-      "What does detection limit mean?",
-      "What is ATSDR?"] },
-    { id: "reports", label: "Find the reports", sub: "Where to read them", questions: [
+      "What does detection limit mean?"] },
+    { id: "reports", label: "Find the reports", sub: "Where to read", questions: [
       "Where can I read the reports?",
       "Which report has the creek results?"] },
-    { id: "explain", label: "Help me understand", sub: "Print a sheet for a librarian", questions: [
+    { id: "explain", label: "Help me understand", sub: "Print for a librarian", questions: [
       "Compare the creek and monitoring well results for vinyl chloride",
       "Explain the vinyl chloride creek results",
       "What do the EGBE numbers mean?"] },
     { id: "street", label: "Near my street", sub: "Pick from a list", street: true, needsTracts: true },
     { id: "help", label: "Health, safety, or legal", sub: "Who to ask", warn: true,
-      intro: "This web app can't answer these questions. Tap one to see who can help.", questions: [
+      intro: "We can't answer these. Tap one to see who can help.", questions: [
       "Is my water safe to drink?",
       "Could the chemicals make me sick?",
       "Am I eligible for the settlement?",

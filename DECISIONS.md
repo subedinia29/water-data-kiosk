@@ -242,3 +242,8 @@ Asking a question (typed, topic, street or "Did you mean?") now opens a separate
 
 ## 2026-12-03: Modern look in cardinal red
 - New `user-friendly/theme.css` (owner pick): light gray page, white rounded cards with arrows, cardinal red accent, system fonts only. It is off in high-contrast mode and on the red opening page. Delete its `<link>` line in index.html to go back to the old look.
+
+## 2026-12-03: Save a sampling spot
+- New "Sampling spots" list (under More): every EPA creek spot and monitoring well, by code. A spot's page shows its number of tests, newest test date, and what was found there, with its source.
+- People can save a spot. Saved spots sit at the top of the main screen with "New tests" when a newer test exists than when they last looked. Only the spot code and a date are kept, in this browser. Nothing about the person is stored.
+- On the shared library kiosk set `saveSpots: false` in features/config.js: spots then show "Print this place" instead, so the next person never sees someone else's spots.

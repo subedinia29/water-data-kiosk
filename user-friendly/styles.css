@@ -295,3 +295,5 @@ details.tap.words > summary { font-weight: 700; }
 /* One-row footer */
 .help-bar.compact { display: flex; flex-wrap: wrap; gap: 8px; }
 .help-bar.compact .btn { flex: 1 1 auto; min-height: 48px; font-size: 0.95rem; padding: 8px 12px; }
+.saved-spots .topic { width: 100%; margin-top: 8px; }
+.new-tag { color: var(--primary); }

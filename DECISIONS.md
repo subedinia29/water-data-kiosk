@@ -253,3 +253,6 @@ The home screen shows "Your saved spots" even when empty, with a button to find 
 
 ## 2026-12-03: Docs brought up to date
 READMEs, spec, architecture diagrams (new saved-spots diagram), FEATURES.md and CLAUDE.md now describe the tap-only app, graphs, red look and saved spots. Typing-only features are marked as unused.
+
+## 2026-12-03: Random cardinal on the opening page
+The opening page shows one of three cardinal drawings (intro/bird-1..3.png, cream circles), picked at random on each open. The art comes from a stock image: the license must be bought before public use. The older photo cut-out (cardinals.png) stays in the folder.

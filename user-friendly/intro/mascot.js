@@ -1,8 +1,9 @@
 // MASCOT ART (version 2 opening screens).
-// MASCOT_IMAGE: two cardinals cut out of the owner's photo, outlined in white (cardinals.png).
-// To use new art: put the file in this folder and change MASCOT_IMAGE. Nothing else needs to change.
-// Set it to "" to use the simple drawing below instead.
-const MASCOT_IMAGE = "intro/cardinals.png";
+// MASCOT_IMAGES: three cardinal drawings in cream circles. One is picked at random each time the app opens.
+// LICENSE: these come from a stock image; buy the license before public use. The older photo cut-out is cardinals.png.
+// To use new art: put the files in this folder and change the list. Use [] for the simple drawing below.
+const MASCOT_IMAGES = ["intro/bird-1.png", "intro/bird-2.png", "intro/bird-3.png"];
+const MASCOT_IMAGE = MASCOT_IMAGES.length ? MASCOT_IMAGES[Math.floor(Math.random() * MASCOT_IMAGES.length)] : "";
 
 const MASCOT_SVG = `<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <!-- crest -->

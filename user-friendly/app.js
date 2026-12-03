@@ -144,6 +144,52 @@ function allChemsHTML() {
     <ul class="q-list">${list.map(a => `<li><button type="button" class="q-btn" data-ask="${esc(chemQuestion(a))}">${esc(DATA.analytes[a].name)}</button></li>`).join("")}</ul>`;
 }
 
+// ---------- Saved sampling spots (owner request, 2026-12-03) ----------
+// Only the spot's code and the newest test date seen are kept, on this device. Nothing about the person.
+// On the shared library kiosk set KIOSK_FEATURES.saveSpots = false: spots then offer "Print this place".
+const SPOTS_KEY = "hmw-saved-spots";
+const spotsOn = () => typeof KIOSK_FEATURES === "undefined" || KIOSK_FEATURES.saveSpots !== false;
+const loadSpots = () => { try { return JSON.parse(localStorage.getItem(SPOTS_KEY)) || []; } catch { return []; } };
+const storeSpots = l => { try { localStorage.setItem(SPOTS_KEY, JSON.stringify(l)); } catch {} };
+const spotRecs = k => DATA.records.filter(r => r.site === k);
+const spotNewest = k => spotRecs(k).reduce((m, r) => r.sampleDate > m ? r.sampleDate : m, "");
+const spotKind = k => DATA.sites[k].group === "streams" ? "Creek sampling spot" : DATA.sites[k].group === "monitoring_wells" ? "Groundwater monitoring well" : "Sampling spot";
+function savedSpotsHTML() {
+  if (!spotsOn()) return "";
+  const l = loadSpots().filter(x => DATA.sites[x.site] && spotRecs(x.site).length);
+  if (!l.length) return "";
+  return `<div class="card saved-spots"><h2>Your saved spots</h2>${l.map(x => {
+    const n = spotNewest(x.site), isNew = n > x.seen;
+    return `<button type="button" class="topic" data-action="spot" data-site="${esc(x.site)}">${esc(DATA.sites[x.site].code || DATA.sites[x.site].name)}
+      <small>${isNew ? `<strong class="new-tag">New tests</strong> · ` : ""}Newest test ${esc(fmt(n))}</small></button>`; }).join("")}</div>`;
+}
+function spotsListHTML() {
+  const ks = Object.keys(DATA.sites).filter(k => spotRecs(k).length).sort((a, b) => (DATA.sites[a].code || a).localeCompare(DATA.sites[b].code || b));
+  const group = (g, t) => { const l = ks.filter(k => DATA.sites[k].group === g); return l.length ? `<h2>${t} (${l.length})</h2><ul class="q-list">${l.map(k => `<li><button type="button" class="q-btn" data-action="spot" data-site="${esc(k)}">${esc(DATA.sites[k].code || DATA.sites[k].name)}</button></li>`).join("")}</ul>` : ""; };
+  return `<h1>Sampling spots</h1><p>EPA names its spots by code. Tap one to see what was found there.</p>${group("streams", "Creeks")}${group("monitoring_wells", "Monitoring wells")}`;
+}
+function spotHTML(k) {
+  const site = DATA.sites[k], recs = spotRecs(k), newest = spotNewest(k);
+  const list = loadSpots(), mine = list.find(x => x.site === k), isNew = mine && newest > mine.seen;
+  if (mine && isNew) { mine.seen = newest; storeSpots(list); }   // seen now
+  const found = recs.filter(r => r.detected).sort((a, b) => b.sampleDate.localeCompare(a.sampleDate));
+  const name = a => (DATA.analytes[a] || {}).name || a;
+  const btn = spotsOn() ? `<button type="button" class="btn${mine ? "" : " primary"} wide no-print" data-action="save-spot" data-site="${esc(k)}">${mine ? "★ Saved. Tap to remove" : "☆ Save this spot"}</button>`
+    : `<button type="button" class="btn primary wide no-print" data-action="print">Print this place</button>`;
+  return `<h1>${esc(site.code || site.name)}</h1><p>${esc(spotKind(k))}</p>
+    ${isNew ? `<div class="banner date" role="note"><p><strong>New tests since you saved.</strong></p></div>` : ""}
+    <p class="big-result">${recs.length} tests. Newest test: ${esc(fmt(newest))}.</p>${btn}
+    ${found.length ? `<h2>What was found here</h2><table class="found-table"><tr><th>Date</th><th>Chemical</th><th>Amount</th></tr>
+      ${found.map(r => `<tr><td>${esc(fmt(r.sampleDate).replace(/^(\w{3})\w*/, "$1"))}</td><td>${esc(name(r.analyte))}</td><td>${esc(r.value)} ${esc(r.unit)}</td></tr>`).join("")}</table>`
+      : `<p>Nothing was found here in any test.</p>`}
+    ${citeHTML(Core.citation(recs[0].docId, newest))}${dateBannerHTML({ corpusUpdated: DATA.corpusUpdated, newestSample: newest })}`;
+}
+function toggleSpot(k) {
+  const l = loadSpots(), i = l.findIndex(x => x.site === k);
+  if (i >= 0) l.splice(i, 1); else l.push({ site: k, seen: spotNewest(k) });
+  storeSpots(l); showResult(spotHTML(k));
+}
+
 function topicButton(t) {
   return `<button type="button" class="topic${t.warn ? " warn-topic" : ""}" data-topic="${t.id}" aria-expanded="${openTopic === t.id}" aria-controls="questions">
     ${esc(t.label)}<small>${esc(t.sub)}</small></button>`;
@@ -166,12 +212,13 @@ function renderMain() {
   document.body.dataset.intro = "main";
   app.innerHTML = `<div class="v2-main">
     <section class="ask-panel no-print" aria-labelledby="ask-h">
+      ${savedSpotsHTML()}
       <h1 id="ask-h">The main chemicals EPA tested for. Tap one to see results.</h1>
       <div class="topics">${(DATA.keyAnalytes || []).filter(a => DATA.records.some(r => r.analyte === a)).map(chemButton).join("")}
         <button type="button" class="topic" data-action="all-chems">More chemicals<small>Full list</small></button>
         ${TOPICS.filter(t => t.warn).map(topicButton).join("")}</div>
       <details class="more-links"${openTopic && !TOPICS.find(t => t.id === openTopic).warn ? " open" : ""}><summary>More</summary>
-        <div class="topics">${TOPICS.filter(t => !t.warn).map(topicButton).join("")}</div></details>
+        <div class="topics"><button type="button" class="topic" data-action="spots">Sampling spots<small>Creeks and wells${spotsOn() ? ", save one" : ""}</small></button>${TOPICS.filter(t => !t.warn).map(topicButton).join("")}</div></details>
       <div id="questions">${openTopic ? questionsHTML(openTopic) : ""}</div>
     </section>
   </div>${footer()}`;
@@ -672,6 +719,9 @@ document.addEventListener("click", e => {
   switch (el.dataset.action) {
     case "ask-typed": askTyped(); break;
     case "all-chems": showResult(allChemsHTML()); break;
+    case "spots": showResult(spotsListHTML()); break;
+    case "spot": showResult(spotHTML(el.dataset.site)); break;
+    case "save-spot": toggleSpot(el.dataset.site); break;
     case "start": S.ack = true; startSession(); render(); window.scrollTo(0, 0); break;
     case "done": endSession(); break;
     case "print": printPage(); break;

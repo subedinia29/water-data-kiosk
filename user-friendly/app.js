@@ -45,14 +45,15 @@ function applyView() {
 function footer() {
   const onStaff = location.hash === "#/staff";
   return `<footer class="site-footer">
-    <div class="help-bar no-print">
-      <button type="button" class="btn primary print-cta" data-action="print">Print this and talk to a librarian</button>
+    <div class="help-bar compact no-print">
+      <button type="button" class="btn" data-action="print">Print</button>
       <button type="button" class="btn" data-action="report">Report a problem</button>
       <button type="button" class="btn" data-action="limits">Known limitations</button>
     </div>
     <p class="print-only"><strong>Print this and talk to a librarian.</strong> Notes:</p>
     <div class="print-only notes-lines"></div><div class="print-only notes-lines"></div><div class="print-only notes-lines"></div>
-    <p class="disclaimer">${esc(DATA.disclaimer)}</p>
+    <p class="disclaimer no-print">Not medical, legal, or engineering advice.</p>
+    <p class="disclaimer print-only">${esc(DATA.disclaimer)}</p>
     ${DATA.isSample ? `<p class="sample-note">Test version: all data in this web app is made-up sample data.</p>` : DATA.dataNote ? `<p class="sample-note">${esc(DATA.dataNote)}</p>` : ""}
     <p class="no-print">${onStaff ? `<a href="#/" class="staff-link">Back to the patron screen</a>` : `<a href="#/staff" class="staff-link">Staff</a>`}</p>
   </footer>`;
@@ -125,6 +126,7 @@ function renderWelcome() {
     <div class="card stop"><h2>It can't tell you</h2>
       <ul><li>If it's safe</li><li>Health, legal or money advice</li><li>Why it happened</li></ul>
       <p>It will tell you who can.</p></div>
+    <p class="disclaimer">${esc(DATA.disclaimer)}</p>
     <div class="intro-actions"><button type="button" class="btn primary" data-action="start">Start</button></div>
     </section>${footer()}`;
 }
@@ -164,7 +166,7 @@ function renderMain() {
   document.body.dataset.intro = "main";
   app.innerHTML = `<div class="v2-main">
     <section class="ask-panel no-print" aria-labelledby="ask-h">
-      <h1 id="ask-h">Pick a chemical</h1>
+      <h1 id="ask-h">The main chemicals EPA tested for. Tap one to see results.</h1>
       <div class="topics">${(DATA.keyAnalytes || []).filter(a => DATA.records.some(r => r.analyte === a)).map(chemButton).join("")}
         <button type="button" class="topic" data-action="all-chems">More chemicals<small>Full list</small></button>
         ${TOPICS.filter(t => t.warn).map(topicButton).join("")}</div>
@@ -297,7 +299,7 @@ function trendHTML(r) {
 
 // One chemical: its measured amounts over time. Found = a dot at the amount (log scale);
 // not found = a grey mark on the bottom row. Amounts only, never compared to a limit.
-function amountGraphHTML(r) {
+function amountGraphHTML(r, title) {
   const all = [...(r.items || []), ...(r.history || [])].filter(i => i.date && !/free product/i.test(i.kindOfSample || ""));
   if (!all.length) return "";
   const units = {}; all.forEach(i => units[i.unit] = (units[i.unit] || 0) + 1);
@@ -324,7 +326,7 @@ function amountGraphHTML(r) {
     g += creek ? `<circle cx="${x}" cy="${y}" r="5" class="g-creek">${tip}</circle>` : `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" class="g-well">${tip}</rect>`; });
   const name = pts[0].analyteName;
   const summary = `${pts.length} tests from ${fmt(new Date(Math.min(...dates)).toISOString().slice(0, 10))} to ${fmt(new Date(Math.max(...dates)).toISOString().slice(0, 10))}. Found in ${found.length}.`;
-  return `<div class="card trend"><h2>${esc(name)} over time</h2><p>${esc(summary)}</p>
+  return `<div class="card trend"><h2>${esc(title || `${name} over time`)}</h2><p>${esc(summary)}</p>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${name} amounts over time. ${summary}`)}">${g}</svg>
     <p class="t-key"><span class="nw"><span class="sw g-creek"></span> Creek</span> <span class="nw"><span class="sw g-well"></span> Monitoring well</span> <span class="nw"><span class="sw g-not"></span> Not found</span></p>
     <p class="hint">Amount in ${esc(unit)}. Each line up is ${step === 1 ? "10" : "100"} times more.</p>${citeHTML(pts[0].cite)}</div>`;
@@ -392,6 +394,25 @@ function factCardHTML(f, opts = {}) {
     <p>A librarian can find fact sheets now.</p></div>`;
 }
 
+// One chemical, short page (owner pick "B", 2026-12-03): graph, a table of when it was found,
+// the federal limit, and every test behind one tap. Source and date line stay.
+function oneChemHTML(r) {
+  const all = [...(r.items || []), ...(r.history || [])];
+  const name = all[0].analyteName;
+  const short = p => String(p).replace(/^EPA (stream sampling point|monitoring well) /, "");
+  const found = all.filter(i => i.detected).sort((a, b) => b.date.localeCompare(a.date));
+  const conf = (r.conflicts || []).length ? `<div class="card flag" role="note"><h3>Agencies reported different results</h3>
+    <ul>${r.conflicts.flat().map(x => `<li>${esc(x.text)}</li>`).join("")}</ul><p>A librarian can help.</p></div>` : "";
+  const table = found.length ? `<h2>When it was found</h2><table class="found-table"><tr><th>Date</th><th>Place</th><th>Amount</th></tr>
+    ${found.map(i => `<tr><td>${esc(fmt(i.date).replace(/^(\w{3})\w*/, "$1"))}</td><td>${esc(short(i.place))}${/free product/i.test(i.kindOfSample || "") ? "<br><small>chemical layer, not water</small>" : ""}</td><td>${esc(i.value)} ${esc(i.unit)}${i.estimated ? " (est.)" : ""}</td></tr>`).join("")}</table>`
+    : `<p class="big-result">Not found in any test.</p>`;
+  const lim = (r.limits || [])[0];
+  const limit = lim ? (DATA.mcl[lim.analyte] ? `<div class="limit-line"><p><strong>Federal limit:</strong> ${esc(DATA.mcl[lim.analyte].value)} ${esc(DATA.mcl[lim.analyte].unit)}</p>${citeHTML(lim.cite)}</div>`
+    : DATA.mcl[lim.analyte] === null ? `<div class="limit-line"><p><strong>Federal limit:</strong> none</p>${citeHTML(lim.cite)}</div>` : "") : "";
+  return `<h1>${esc(name)}</h1>${conf}${amountGraphHTML(r, "Over time")}${table}${limit}
+    <details class="history"><summary><span><span class="when-closed">See every test</span><span class="when-open">Hide tests</span> (${all.length})</span></summary>${byPlace(all)}</details>`;
+}
+
 function resultHTML(r) {
   const asked = `<p class="you-asked"><strong>You asked:</strong> ${esc(r.question)}</p>`;
   const banner = dateBannerHTML(r.dates);
@@ -426,6 +447,7 @@ function resultHTML(r) {
       break;
     }
     case "answer":
+      if (r.items && r.items.length && new Set([...r.items, ...(r.history || [])].map(i => i.analyte)).size === 1) return oneChemHTML(r) + banner;
       body = recordsBlock(r) + wordsHTML(r);
       break;
     case "referenceSheet":
@@ -520,7 +542,7 @@ function toast(msg) {
 // ---------- Known limitations (FR-13) ----------
 function renderLimits() {
   app.innerHTML = `<h1>Known limitations</h1>
-    <div class="card"><p>${esc(DATA.knownLimitations)}</p></div>
+    <div class="card"><p>${esc(DATA.knownLimitations)}</p><p class="disclaimer">${esc(DATA.disclaimer)}</p></div>
     <div class="row no-print"><button type="button" class="btn primary" data-action="home">‹ Go back</button></div>${footer()}`;
 }
 

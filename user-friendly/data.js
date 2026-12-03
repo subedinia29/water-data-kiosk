@@ -11,7 +11,7 @@ const DATA = {
   corpusVersion: "0.3.0",
   corpusUpdated: "2026-11-12",   // date the data files were last refreshed
   isSample: false,               // set automatically below
-  dataNote: "Data: U.S. EPA water lab results through September 30, 2025. Some sources are not added yet.",
+  dataNote: "Data: U.S. EPA water lab results through September 30, 2025.",
 
   // Source documents (FR-1 closed corpus). cadenceDays = expected update interval (FR-18).
   // A document needs a `link` or a `shelf` location, or it won't be shown.
@@ -127,7 +127,7 @@ const DATA = {
   },
 
 
-  knownLimitations: "[PLACEHOLDER: Known Limitations text written by the Expert Review Panel.] Until then: this web app only knows what is in its documents. It cannot tell you if something is safe. It cannot give medical or legal advice. It cannot explain why something happened. It does not have live readings. It only has test results that were already published. EPA names its sampling points by code, so the web app may show a code instead of a place name. Some sources are not added yet.",
+  knownLimitations: "[PLACEHOLDER: Known Limitations text written by the Expert Review Panel.] Until then: this web app only knows what is in its documents. It cannot tell you if something is safe. It cannot give medical or legal advice. It cannot explain why something happened. It does not have live readings. It only has test results that were already published. EPA names its sampling points by code, so the web app may show a code instead of a place name.",
 
   // Topic buttons and tap-to-ask questions on the main screen.
   // Every question here is checked by test.js. Run it after any change.

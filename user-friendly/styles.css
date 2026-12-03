@@ -289,3 +289,9 @@ details.tap.words > summary { font-weight: 700; }
 .more-links { margin: 8px 0 12px; }
 .more-links > summary { cursor: pointer; font-weight: 700; color: var(--link); min-height: 48px; display: flex; align-items: center; font-size: 1.05rem; }
 .trend .nw { white-space: nowrap; }
+/* Short one-chemical page */
+.found-table { width: 100%; border-collapse: collapse; margin: 4px 0 12px; }
+.found-table th, .found-table td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+/* One-row footer */
+.help-bar.compact { display: flex; flex-wrap: wrap; gap: 8px; }
+.help-bar.compact .btn { flex: 1 1 auto; min-height: 48px; font-size: 0.95rem; padding: 8px 12px; }

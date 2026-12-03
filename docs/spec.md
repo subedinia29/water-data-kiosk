@@ -21,7 +21,7 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 ## 3. Screens and flow
 - **R3.1 Opening page:** red and cream page with the cardinal picture, the title "How's My Water?" and a "Let's go" button. It saves and sends nothing.
 - **R3.2 Welcome page:** what the app can and can't answer (short lists), the disclaimer, and "Start". (FR-14)
-- **R3.3 Question page:** topic buttons (Newest results, Creeks, Monitoring wells, ATSDR fact sheets, Words explained, Find the reports, Help me understand, Health, safety, or legal). Only questions backed by EPA data are offered plus a box to type a question.
+- **R3.3 Question page:** topic buttons (Newest results, Creeks, Monitoring wells, Words explained, Find the reports, Help me understand, Health, safety, or legal). Only questions backed by EPA data are offered plus a box to type a question.
 - **R3.4 Answer page** (`#/answer`): results, sources (tap to open), the date line, "What these words mean", Print, Read aloud, Report a problem and Known Limitations. One "Back to questions" button. The phone's back gesture works too.
 - **R3.5 Known Limitations page** (`#/limits`). (FR-15)
 - **R3.6 Staff page** (`#/staff`): kill switch, emergency mode, "desk staffed", release-gate check, audit sample, report queue, disagreement list, help tickets. No password, on purpose. (FR-16, FR-17, FR-22, FR-24)

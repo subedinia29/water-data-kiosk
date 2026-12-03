@@ -146,19 +146,14 @@ const DATA = {
     { id: "wells", label: "Monitoring wells", sub: "EPA groundwater tests", questions: [
       "What are the latest monitoring well results?",
       "Which report has the monitoring well results?"] },
-    { id: "chems", label: "ATSDR fact sheets", sub: "What is…?", questions: [
-      "What is vinyl chloride?",
-      "What is butyl acrylate?",
-      "What is ethylhexyl acrylate?",
-      "What is EGBE?",
-      "What is ATSDR?"] },
     { id: "words", label: "Words explained", sub: "MCL, µg/L…", questions: [
       "What does MCL mean?",
       "What does not detected mean?",
       "What does estimated mean?",
       "What does monitoring well mean?",
       "What does µg/L mean?",
-      "What does detection limit mean?"] },
+      "What does detection limit mean?",
+      "What is ATSDR?"] },
     { id: "reports", label: "Find the reports", sub: "Where to read", questions: [
       "Where can I read the reports?",
       "Which report has the creek results?"] },

@@ -58,7 +58,9 @@ These come from the guide, which calls them non-negotiable. If a request conflic
 
 ## Current state
 - The app is `user-friendly/` ("How's My Water?"), merged into `main`. It uses real EPA water results; fact cards, contact numbers and emergency text are still placeholders. It has its own tests: `node user-friendly/test.js` and `node user-friendly/features/test-features.js`.
-- Topic questions are limited to ones the EPA data can answer. Result screens show a "Tests over time" chart (counts only).
+- Tap-only home: 4 main chemicals, "More chemicals", Health button; extras under a More link. Only EPA-backed content is shown. One-chemical pages show an amounts-over-time graph and a "When it was found" table.
+- Saved spots (`hmw-saved-spots` in localStorage, `saveSpots` switch) show first on the home screen. Red Modern look in `theme.css`.
+- Tester copy: https://subedinia29.github.io/hows-my-water/ (one inlined index.html in subedinia29/hows-my-water).
 - Docs: `docs/spec.md`, `docs/ARCHITECTURE.md` (Mermaid diagrams), `Doxyfile` (run `doxygen`, output in `docs/api/`, not committed).
 
 ## Open questions

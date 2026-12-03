@@ -250,3 +250,6 @@ Asking a question (typed, topic, street or "Did you mean?") now opens a separate
 
 ## 2026-12-03: Saved spots box always shows
 The home screen shows "Your saved spots" even when empty, with a button to find a spot, so people know the feature exists.
+
+## 2026-12-03: Docs brought up to date
+READMEs, spec, architecture diagrams (new saved-spots diagram), FEATURES.md and CLAUDE.md now describe the tap-only app, graphs, red look and saved spots. Typing-only features are marked as unused.

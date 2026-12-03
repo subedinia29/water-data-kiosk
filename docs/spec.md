@@ -21,12 +21,14 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 ## 3. Screens and flow
 - **R3.1 Opening page:** red and cream page with the cardinal picture, the title "How's My Water?" and a "Let's go" button. It saves and sends nothing.
 - **R3.2 Welcome page:** what the app can and can't answer (short lists), the disclaimer, and "Start". (FR-14)
-- **R3.3 Main page (tap-only):** "Pick a chemical" with the 4 main derailment chemicals, "More chemicals" (all 183 chemicals in the EPA file), and "Health, safety, or legal". A "More" link holds Newest results, Creeks, Monitoring wells, Words explained, Find the reports and Help me understand. There is no typing box.
+- **R3.3 Main page (tap-only):** "Your saved spots" at the top, then "The main chemicals EPA tested for. Tap one to see results." with the 4 main derailment chemicals, "More chemicals" (all 183 chemicals in the EPA file), and "Health, safety, or legal". A "More" link holds Sampling spots, Newest results, Creeks, Monitoring wells, Words explained, Find the reports and Help me understand. There is no typing box.
 - **R3.4 Answer page** (`#/answer`): results, sources (tap to open), the date line, "What these words mean", Print, Read aloud, Report a problem and Known Limitations. One "Back to questions" button. The phone's back gesture works too.
 - **R3.5 Known Limitations page** (`#/limits`). (FR-15)
 - **R3.6 Staff page** (`#/staff`): kill switch, emergency mode, "desk staffed", release-gate check, audit sample, report queue, disagreement list, help tickets. No password, on purpose. (FR-16, FR-17, FR-22, FR-24)
 - **R3.7 Text size and read-aloud buttons** at the top of every page. High-contrast mode is black and yellow.
 - **R3.8 "Done"** and 10 minutes with no touch clear the screen and settings for the next person.
+- **R3.9 Saved spots:** tap ☆ Save on a creek or well page. Saved spots show first on the main page with their newest test date and a "New tests" tag when newer data arrives. When none are saved, the box says so and links to the spot list. Stored only in that browser (spot code and date seen). Off on the shared kiosk (`saveSpots: false`).
+- **R3.10 Look:** Modern style in cardinal red (`theme.css`). Footer: Print, Report a problem, Known limitations and a one-line disclaimer; the full disclaimer is on the welcome page, limits page and printouts.
 
 ## 4. How a question is answered
 1. **Safety gate** (Tier 3): refuse and show the referral card.
@@ -44,15 +46,16 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 ## 5. Data
 - **R5.1 Real data:** the U.S. EPA East Palestine water sampling file (lab results through 2025-09-30): 3,943 results, 183 chemicals, 56 sampling points, Feb 2023 to Aug 2025. Rejected results are skipped. "J" shows as "estimated", "Prelim" as "preliminary".
 - **R5.2 Made-up sample data** is in `data/sample-made-up.js` and is off by default.
-- **R5.3 Not yet available:** census tracts (so "Near my street" is hidden with real data), soil data and other agencies' data are listed as not added yet.
+- **R5.3 Not yet available:** census tracts (so "Near my street" is hidden with real data), soil data and other agencies' data are hidden. No "not added yet" notes are shown.
 - **R5.4 Record shape:** `docId, analyte, site, medium, tract, sampleDate, value, detected, detectionLimit, unit, agency`.
 - **R5.5 Staleness:** a warning when a document is more than 90 days past its expected update. After 180 days with no refresh, only the document list is shown. (FR-18, FR-19)
 
 ## 6. Extra features (can be switched off in `features/config.js`)
+- **R6.0 Saved spots** (`saveSpots`), see R3.9.
 - **R6.1 Did you mean?** fixes typos and offers big buttons for vague questions. Misspelled safety questions are still refused.
-- **R6.2 AI helper (demo only):** if a typed question isn't understood, an AI picks one of the app's own known questions. It never writes answers, runs only after the safety gate, needs internet and a key, and is labeled on screen.
+- **R6.2 AI helper (demo only):** if a typed question isn't understood, an AI picks one of the app's own known questions. It never writes answers, runs only after the safety gate, needs internet and a key, and is labeled on screen. Off on the tester site and unused now that the app is tap-only.
 - **R6.3 Get help from a librarian:** gives a ticket number. No name is saved.
-- **R6.4 Speak your question:** uses the browser's speech tools and reads the answer aloud.
+- **R6.4 Speak your question:** uses the browser's speech tools and reads the answer aloud. Off (`voice: false`) since the app is tap-only.
 
 ## 7. Accessibility and wording
 - **R7.1** Patron text at a 6th–8th grade reading level. (NFR-7)

@@ -69,3 +69,6 @@ body[data-intro="0"] .intro .mascot svg, body[data-intro="0"] .intro img.mascot 
 /* Center the whole block (title to note) up and down in the space under the top buttons. */
 body[data-intro="0"] .intro { min-height: calc(100vh - 110px); min-height: calc(100svh - 110px); justify-content: center; }
 body[data-intro="0"] .intro-title { margin-top: 0; }
+
+/* Bird circles: soft shadow so the cream circle stands off the red. */
+.intro img.mascot { border-radius: 50%; box-shadow: 0 6px 20px rgba(0,0,0,.25); }

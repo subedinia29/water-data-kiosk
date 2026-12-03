@@ -1,6 +1,8 @@
 # Extra features (Project 3.2)
 
-Four new features that help residents who don't know the "right" words, can't type well, or need a person.
+Extra features, each with an on/off switch in `features/config.js`.
+
+**Note (2026-12-03):** the app is now tap-only, with no typing box. Features 1, 2 and 4 only matter if typing is brought back; "Speak your question" is off (`voice: false`), and the tester site turns the AI helper off.
 
 ## The features
 
@@ -20,9 +22,13 @@ Four new features that help residents who don't know the "right" words, can't ty
 - On the staff page, librarians see a **Help tickets** list with each question, and can mark tickets done.
 - If the desk isn't staffed, the button says so instead of giving a number.
 
-**4. Speak your question**
+**4. Speak your question (off)**
 - A **Speak your question** button sits next to the typing box. The resident talks, the question is answered, and the answer is **read aloud automatically**.
 - It uses the browser's built-in speech tools and works best in Chrome and Edge. Chrome may send the voice audio to Google to turn it into text. The button doesn't appear in browsers that can't do this.
+
+**5. Saved spots (`saveSpots`, offline)**
+- On a creek or well page, **☆ Save this spot**. "Your saved spots" sits at the top of the home screen, with the newest test date and a **New tests** tag when newer data arrives.
+- Saved only in that browser (spot code and date seen, nothing about the person). Set `saveSpots: false` on the shared library kiosk.
 
 ## Demo in class
 1. From the project folder, start the web app:

@@ -83,6 +83,16 @@ for (const t of DATA.topics) for (const q of (t.questions || [])) {
   check(`[${t.label}] "${q}" → ${want}`, r.kind === want, `got ${r.kind}`);
 }
 
+// 7b. Tap-only chemical buttons: every chemical in the data gives results for that chemical only.
+if (!SAMPLE) {
+  const bad = Object.keys(DATA.analytes).filter(a => DATA.records.some(r => r.analyte === a)).filter(a => {
+    const r = Core.answer(`What are the latest ${DATA.analytes[a].aliases[0]} results?`);
+    const got = [...(r.items || []), ...(r.history || [])];
+    return r.kind !== "answer" || !got.length || got.some(i => i.analyte !== a);
+  });
+  check(`Every chemical button shows only that chemical's results`, !bad.length, bad.slice(0, 5).join(", "));
+}
+
 // 8. Street picker: every listed street maps to an area that has results.
 for (const s of DATA.streets) {
   const tract = Core.tractFromAddress(s);

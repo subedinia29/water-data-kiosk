@@ -4,7 +4,7 @@
 const KIOSK_FEATURES = {
   didYouMean: true,   // Fixes typos and asks "Which do you mean?" for vague questions. Offline.
   helpTicket: true,   // "Get help from a librarian" ticket + staff queue. Offline.
-  voice: true,        // "Speak your question" button + answer read aloud. Uses the browser's speech tools.
+  voice: false,       // "Speak your question" button + answer read aloud. Off: the app is tap-only (2026-12-03). Uses the browser's speech tools.
   ownWords: true,     // AI helper (Claude) understands questions in everyday words. Needs ai-helper.py running.
   aiHelperUrl: "http://localhost:8766/interpret"
 };

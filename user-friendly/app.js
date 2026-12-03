@@ -129,6 +129,19 @@ function renderWelcome() {
     </section>${footer()}`;
 }
 
+// Tap-only main screen (owner request, 2026-12-03): no typing box. Every button asks a question
+// the EPA data can answer, and still goes through the safety gate in Core.answer.
+const chemQuestion = a => `What are the latest ${DATA.analytes[a].aliases[0]} results?`;
+function chemButton(a) {
+  return `<button type="button" class="topic" data-ask="${esc(chemQuestion(a))}">${esc(DATA.analytes[a].name)}<small>Graph and results</small></button>`;
+}
+function allChemsHTML() {
+  const list = Object.keys(DATA.analytes).filter(a => DATA.records.some(r => r.analyte === a))
+    .sort((x, y) => DATA.analytes[x].name.localeCompare(DATA.analytes[y].name));
+  return `<h2>All chemicals (${list.length})</h2><p>Every chemical in the EPA water results. Tap one.</p>
+    <ul class="q-list">${list.map(a => `<li><button type="button" class="q-btn" data-ask="${esc(chemQuestion(a))}">${esc(DATA.analytes[a].name)}</button></li>`).join("")}</ul>`;
+}
+
 function topicButton(t) {
   return `<button type="button" class="topic${t.warn ? " warn-topic" : ""}" data-topic="${t.id}" aria-expanded="${openTopic === t.id}" aria-controls="questions">
     ${esc(t.label)}<small>${esc(t.sub)}</small></button>`;
@@ -151,16 +164,12 @@ function renderMain() {
   document.body.dataset.intro = "main";
   app.innerHTML = `<div class="v2-main">
     <section class="ask-panel no-print" aria-labelledby="ask-h">
-      <h1 id="ask-h">What would you like to know?</h1>
-      <div class="panel-box type-first">
-        <form id="type-form">
-          <label for="q" class="visually-hidden">Type your question</label>
-          <textarea id="q" rows="2" placeholder="Example: What is vinyl chloride?"></textarea>
-          <div class="row"><button type="button" class="btn primary wide" data-action="ask-typed">Ask</button></div>
-        </form>
-      </div>
-      <p class="or-topics">Or tap a topic. Then tap a question.</p>
-      <div class="topics">${TOPICS.map(topicButton).join("")}</div>
+      <h1 id="ask-h">Pick a chemical</h1>
+      <div class="topics">${(DATA.keyAnalytes || []).filter(a => DATA.records.some(r => r.analyte === a)).map(chemButton).join("")}
+        <button type="button" class="topic" data-action="all-chems">More chemicals<small>Full list</small></button>
+        ${TOPICS.filter(t => t.warn).map(topicButton).join("")}</div>
+      <details class="more-links"${openTopic && !TOPICS.find(t => t.id === openTopic).warn ? " open" : ""}><summary>More</summary>
+        <div class="topics">${TOPICS.filter(t => !t.warn).map(topicButton).join("")}</div></details>
       <div id="questions">${openTopic ? questionsHTML(openTopic) : ""}</div>
     </section>
   </div>${footer()}`;
@@ -286,6 +295,41 @@ function trendHTML(r) {
     <p class="hint">Number of tests each month.</p>${citeHTML(all[0].cite)}</div>`;
 }
 
+// One chemical: its measured amounts over time. Found = a dot at the amount (log scale);
+// not found = a grey mark on the bottom row. Amounts only, never compared to a limit.
+function amountGraphHTML(r) {
+  const all = [...(r.items || []), ...(r.history || [])].filter(i => i.date && !/free product/i.test(i.kindOfSample || ""));
+  if (!all.length) return "";
+  const units = {}; all.forEach(i => units[i.unit] = (units[i.unit] || 0) + 1);
+  const unit = Object.keys(units).sort((a, b) => units[b] - units[a])[0];
+  const pts = all.filter(i => i.unit === unit);
+  const found = pts.filter(i => i.detected && +i.value > 0);
+  const ts = d => new Date(d + "T00:00:00").getTime();
+  const dates = pts.map(i => ts(i.date)), t0 = Math.min(...dates) - 20 * 864e5, t1 = Math.max(...dates) + 20 * 864e5;
+  const W = 340, H = 230, L = 46, R = 8, T = 10, notY = H - 44, base = notY - 16;
+  const logs = found.map(i => Math.log10(+i.value));
+  let lo = Math.floor(Math.min(...logs, 0)), hi = Math.ceil(Math.max(...logs, 1));
+  if (hi - lo < 2) hi = lo + 2;
+  const step = hi - lo > 4 ? 2 : 1;
+  hi = lo + Math.ceil((hi - lo) / step) * step;  // top line sits at or above the biggest amount
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => T + (hi - Math.log10(v)) / (hi - lo) * (base - T);
+  const num = v => v >= 1 ? v.toLocaleString("en-US") : String(+v.toPrecision(1));
+  let g = "";
+  for (let k = lo; k <= hi; k += step) g += `<line x1="${L}" x2="${W - R}" y1="${Y(10 ** k)}" y2="${Y(10 ** k)}" class="g-grid"/><text x="0" y="${Y(10 ** k) + 4}" class="t-lab">${num(10 ** k)}</text>`;
+  const y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear();
+  for (let y = y0; y <= y1; y++) { const t = Math.max(ts(`${y}-01-01`), t0); if (t <= t1) g += `<text x="${Math.max(X(t) - 12, L)}" y="${H - 8}" class="t-lab">${y}</text>`; }
+  g += `<text x="0" y="${notY + 2}" class="t-lab">not</text><text x="0" y="${notY + 13}" class="t-lab">found</text>`;
+  pts.filter(i => !(i.detected && +i.value > 0)).forEach(i => g += `<line x1="${X(ts(i.date))}" x2="${X(ts(i.date))}" y1="${notY - 6}" y2="${notY + 8}" class="g-not"><title>${fmt(i.date)}: not found</title></line>`);
+  found.forEach(i => { const x = X(ts(i.date)), y = Y(+i.value), creek = /creek/.test(i.kindOfSample || ""), tip = `<title>${fmt(i.date)}: ${i.value} ${esc(unit)}, ${esc(i.place)}</title>`;
+    g += creek ? `<circle cx="${x}" cy="${y}" r="5" class="g-creek">${tip}</circle>` : `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" class="g-well">${tip}</rect>`; });
+  const name = pts[0].analyteName;
+  const summary = `${pts.length} tests from ${fmt(new Date(Math.min(...dates)).toISOString().slice(0, 10))} to ${fmt(new Date(Math.max(...dates)).toISOString().slice(0, 10))}. Found in ${found.length}.`;
+  return `<div class="card trend"><h2>${esc(name)} over time</h2><p>${esc(summary)}</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${name} amounts over time. ${summary}`)}">${g}</svg>
+    <p class="t-key"><span class="nw"><span class="sw g-creek"></span> Creek</span> <span class="nw"><span class="sw g-well"></span> Monitoring well</span> <span class="nw"><span class="sw g-not"></span> Not found</span></p>
+    <p class="hint">Amount in ${esc(unit)}. Each line up is ${step === 1 ? "10" : "100"} times more.</p>${citeHTML(pts[0].cite)}</div>`;
+}
+
 function recordsBlock(r) {
   let h = "";
   // FR-11: show each disagreement next to the results it is about (newest, or inside history).
@@ -302,7 +346,7 @@ function recordsBlock(r) {
   if (r.items && r.items.length) {
     h += `<h2>Newest results</h2>` + (r.items.length > 12 ? summaryBlock(r.items) : byPlace(r.items));
   }
-  h += trendHTML(r);
+  h += new Set([...(r.items || []), ...(r.history || [])].map(i => i.analyte)).size === 1 ? amountGraphHTML(r) : trendHTML(r);
   if (r.history && r.history.length) {
     const n = r.history.length;
     h += `<details class="history"><summary><span><span class="when-closed">Show history</span><span class="when-open">Hide history</span> (${n} older result${n === 1 ? "" : "s"})</span></summary>
@@ -605,6 +649,7 @@ document.addEventListener("click", e => {
   if (typeof Intro !== "undefined" && Intro.click(el)) { render(); window.scrollTo(0, 0); return; }
   switch (el.dataset.action) {
     case "ask-typed": askTyped(); break;
+    case "all-chems": showResult(allChemsHTML()); break;
     case "start": S.ack = true; startSession(); render(); window.scrollTo(0, 0); break;
     case "done": endSession(); break;
     case "print": printPage(); break;

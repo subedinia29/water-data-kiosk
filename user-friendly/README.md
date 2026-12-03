@@ -1,4 +1,4 @@
-# Water & Soil Test Results web app: easy-to-use version
+# How's My Water?: easy-to-use version
 
 This folder is the version of the web app meant for patrons: older residents, people with low vision, and anyone who doesn't want to type. It is the app itself; the first prototype was removed on 2026-11-12.
 
@@ -40,6 +40,8 @@ Double-clicking `index.html` also works. Nothing is sent to the internet.
 | `core.js` | The "brain": safety check, finding results, sentence templates, tests | Changing how questions are understood |
 | `app.js` | The screens: patron screens, staff page, printing, reports | Changing what screens show |
 | `test.js` | Automatic checks | Run after every change |
+| `intro/` | The red "How's My Water?" opening page | Changing the opening page |
+| `features/` | Extras: spelling fixes, read aloud, and their own checks | Rarely |
 
 The files in the main folder (the first prototype) are separate. Changing this folder does not change them.
 
@@ -47,6 +49,7 @@ The files in the main folder (the first prototype) are separate. Changing this f
 Run the checks. In Terminal, from the project folder:
 ```bash
 node user-friendly/test.js
+node user-friendly/features/test-features.js
 ```
 Every line must say **PASS**, and the last line must say **All checks passed.** If anything says FAIL, don't use the change. Ask the project team.
 
@@ -60,7 +63,7 @@ Wording and settings are in `data.js`; test results are in `data/` (see `data/RE
 - **Name an EPA sampling point:** edit `data/location-names.js`.
 - **Approve a fact card:** paste the exact ATSDR/IRIS text into `factCards`, set `approved: true` and set `approvedDate`. **Only do this with written expert panel sign-off.** Never write or reword health text yourself.
 - **Change contact numbers:** edit `referrals` and `emergency`. Every `[CONFIRM NUMBER]` must be replaced before real use.
-- **Change the topic buttons or their questions:** edit `topics`. Then run the checks. They test every question on every button.
+- **Change the topic buttons or their questions:** edit `topics`. Only add questions the EPA data can answer. Then run the checks. They test every question on every button.
 - **Add a word to the word list:** add it to `glossary`. Write short sentences. Explain words only. Never write health advice.
 - **"Near my street":** hidden until results include census tracts. EPA's file has none.
 - **Reset the web app's saved info:** open the browser's developer console and run `localStorage.clear()`, then reload. This clears reports, counts and staff settings on that one browser.

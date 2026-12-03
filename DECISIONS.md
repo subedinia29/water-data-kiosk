@@ -218,3 +218,13 @@ Asking a question (typed, topic, street or "Did you mean?") now opens a separate
 - **Less text on answers:** each source shows one line ("Source: agency, date") that opens to the full title, binder location and link. The date panel is one line ("Updated … · Newest test …") that opens to the note about live readings. "What these words mean" is closed until tapped. Printing opens all of them, so printouts keep the full citation.
 - **Page 2 (Welcome) text:** shortened to three items per list ("What was tested / Where and when / The result and the federal limit" and "If it's safe / Health, legal or money advice / Why it happened"). The "Is the text too small?" tip was removed; the text-size buttons are at the top of every page.
 - **Shorter results pages:** the "You asked about the newest results" and "newest result for each place is shown first" notes are gone. The "N other chemicals were also tested" note is a small line at the bottom. The 4-column summary table is now one plain line per chemical ("found at 5 of 12 places"). Federal limits are one line each, with chemicals that have no limit grouped on one line; a short line still says the app does not compare results to the limits.
+
+## 2026-12-03: Only questions backed by EPA data; shorter wording
+- Tap-to-ask questions with no EPA data were deleted (not hidden): village tap water, Sulphur Run, private wells, soil, dioxin (EPA's water file has no dioxin results). Typed questions on these still get "We don't have data on that yet".
+- Chemical "What is…?" questions moved to an "ATSDR fact sheets" tab with "What is ATSDR?", at the owner's request. Fact cards stay placeholders until the expert panel approves text.
+- "Health, safety, or legal" kept: it shows who can help, and the safety gate runs either way.
+- App title changed from "Water & Soil" to "Water Test Results", since there is no soil data.
+- UI wording shortened. Health text, glossary, referrals, citations and the date banner were not changed.
+
+## 2026-12-03: "Tests over time" chart
+- Result screens show a bar chart of how many tests were done each month, split into found and not found. It shows counts only, never amounts against limits, so it makes no safety claim. It uses the same EPA records and shows their source. It appears only when results span 3 or more months.

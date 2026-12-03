@@ -4,7 +4,7 @@ A library kiosk for East Palestine, Ohio. Residents ask about official water and
 
 Project lead: Chang Liu (Ohio University EECS). The source of truth is the IEEE student requirements guide, `IEEE-Student-Requirements.docx`, which is not in this repo. `FR-`, `NFR-` and `M` numbers in the code and docs refer to it.
 
-This is a working prototype. All data is made up, and the fact cards, contact numbers, emergency text and Known Limitations text are placeholders.
+This is a working prototype. The app uses real EPA water data; the fact cards, contact numbers, emergency text and Known Limitations text are placeholders.
 
 ## Commands
 ```bash
@@ -57,9 +57,9 @@ These come from the guide, which calls them non-negotiable. If a request conflic
 - **Staff panel has no password on purpose:** the guide says the kill switch must need no permission. A public deployment must keep patrons away from that route.
 
 ## Current state
-- `main` holds the functionality-only prototype, with no AI model: understanding is regex rules and answers are templates. Any future local LLM may only retrieve and pick templates or cards, after the gate. It must never write answers. See `DECISIONS.md`.
-- Known gaps on `main`: "What is vinyl chloride?" lists results instead of the fact card, and "right now", "latest" and "current" are ignored (results show oldest first).
-- [PR #1](https://github.com/subedinia29/water-data-kiosk/pull/1) is open and unmerged. It adds `user-friendly/`, a separate copy of the app for older and low-vision patrons, with both gaps fixed and its own test (`node user-friendly/test.js`). That folder has its own `core.js` and `data.js`, so once it is merged, logic and safety fixes must be applied to both copies.
+- The app is `user-friendly/` ("How's My Water?"), merged into `main`. It uses real EPA water results; fact cards, contact numbers and emergency text are still placeholders. It has its own tests: `node user-friendly/test.js` and `node user-friendly/features/test-features.js`.
+- Topic questions are limited to ones the EPA data can answer. Result screens show a "Tests over time" chart (counts only).
+- Docs: `docs/spec.md`, `docs/ARCHITECTURE.md` (Mermaid diagrams), `Doxyfile` (run `doxygen`, output in `docs/api/`, not committed).
 
 ## Open questions
 - For Chang: can the audit log keep question text under ORC 149.432, or should it be dropped after the audit window?

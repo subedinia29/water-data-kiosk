@@ -19,12 +19,12 @@ const Intro = {
     document.body.dataset.intro = String(this.step);
     app.innerHTML = `<section class="intro intro-hello" aria-labelledby="intro-h">
       <h1 id="intro-h" class="intro-title">${esc(INTRO_CONFIG.appName)}?</h1>
-      <p class="intro-lead">Simple answers about water tests in East Palestine.</p>
+      <p class="intro-lead">Water test answers for East Palestine.</p>
       <div class="intro-peek">${mascotArt("mascot intro-fade")}</div>
       <div class="intro-actions">
         <button type="button" class="btn primary" data-intro="next">Let's go</button>
       </div>
-      <p class="intro-note">This app shows test results only. It is not medical or safety advice.</p>
+      <p class="intro-note">Test results only. Not medical or safety advice.</p>
     </section>`;
   },
 

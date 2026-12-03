@@ -157,7 +157,8 @@ const spotKind = k => DATA.sites[k].group === "streams" ? "Creek sampling spot" 
 function savedSpotsHTML() {
   if (!spotsOn()) return "";
   const l = loadSpots().filter(x => DATA.sites[x.site] && spotRecs(x.site).length);
-  if (!l.length) return "";
+  if (!l.length) return `<div class="card saved-spots empty"><h2>Your saved spots</h2><p>None yet. Save a creek or well to see its newest tests here.</p>
+    <button type="button" class="topic" data-action="spots">Find a spot to save</button></div>`;
   return `<div class="card saved-spots"><h2>Your saved spots</h2>${l.map(x => {
     const n = spotNewest(x.site), isNew = n > x.seen;
     return `<button type="button" class="topic" data-action="spot" data-site="${esc(x.site)}">${esc(DATA.sites[x.site].code || DATA.sites[x.site].name)}

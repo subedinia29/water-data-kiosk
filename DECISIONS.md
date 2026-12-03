@@ -247,3 +247,6 @@ Asking a question (typed, topic, street or "Did you mean?") now opens a separate
 - New "Sampling spots" list (under More): every EPA creek spot and monitoring well, by code. A spot's page shows its number of tests, newest test date, and what was found there, with its source.
 - People can save a spot. Saved spots sit at the top of the main screen with "New tests" when a newer test exists than when they last looked. Only the spot code and a date are kept, in this browser. Nothing about the person is stored.
 - On the shared library kiosk set `saveSpots: false` in features/config.js: spots then show "Print this place" instead, so the next person never sees someone else's spots.
+
+## 2026-12-03: Saved spots box always shows
+The home screen shows "Your saved spots" even when empty, with a button to find a spot, so people know the feature exists.
